@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iran Drone &amp; Missile Fleet vs Coalition Air Defense: Attrition Model</title>
+  <meta name="description" content="Quantitative scenario analysis of Iran's drone and missile capabilities versus coalition air defense systems.">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Chart.js + Annotation Plugin -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3.1.0/dist/chartjs-plugin-annotation.min.js" defer></script>
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="./base.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Classification Banner -->
+  <div class="classification-banner">Open Source Intelligence Analysis — Unclassified</div>
+
+  <div class="dashboard-wrap" id="main-content">
+    <!-- ============ HEADER ============ -->
+    <header class="dash-header">
+      <div class="dash-header__content">
+        <p class="dash-header__subtitle">Quantitative Scenario Analysis — March 2026</p>
+        <h1 class="dash-header__title">Iran Drone &amp; Missile Fleet vs Coalition Air Defense: Attrition Model</h1>
+        <p class="dash-header__note">Based on open-source intelligence from CSIS, JINSA, ISW, Arms Control Wonk, and defense analysts</p>
+      </div>
+      <div class="dash-header__actions">
+        <button data-theme-toggle aria-label="Switch to light mode" class="theme-toggle">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ============ SECTION 1: FORCE BALANCE ============ -->
+    <section class="dash-section" aria-label="Force Balance Overview">
+      <div class="section-header">
+        <svg class="section-header__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        <span class="section-header__title">Force Balance Overview</span>
+        <div class="section-header__line"></div>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-card stat-card--threat">
+          <div class="stat-card__label">Iran Shahed Fleet</div>
+          <div class="stat-card__value">80,000–100,000</div>
+          <div class="stat-card__detail">All variants incl. Shahed-131/136/238, Arash, Karrar</div>
+        </div>
+        <div class="stat-card stat-card--threat">
+          <div class="stat-card__label">Ballistic Missiles</div>
+          <div class="stat-card__value">~1,500</div>
+          <div class="stat-card__detail">Remaining post-June 2025</div>
+        </div>
+        <div class="stat-card stat-card--threat">
+          <div class="stat-card__label">Target Theaters</div>
+          <div class="stat-card__value">5+</div>
+          <div class="stat-card__detail">Israel, UAE, Kuwait, Bahrain, Qatar, Saudi Arabia</div>
+        </div>
+        <div class="stat-card stat-card--production">
+          <div class="stat-card__label">Monthly Drone Production</div>
+          <div class="stat-card__value">200–500/mo</div>
+          <div class="stat-card__detail">Iran domestic; Russia: 5,000/mo (Alabuga)</div>
+        </div>
+        <div class="stat-card stat-card--production">
+          <div class="stat-card__label">Monthly Missile Production</div>
+          <div class="stat-card__value">~100/mo</div>
+          <div class="stat-card__detail">Ballistic missile output</div>
+        </div>
+        <div class="stat-card stat-card--defense">
+          <div class="stat-card__label">Coalition Interceptors</div>
+          <div class="stat-card__value">5,000–8,000</div>
+          <div class="stat-card__detail">Across all systems, split over multiple theaters</div>
+        </div>
+        <div class="stat-card stat-card--defense">
+          <div class="stat-card__label">Monthly Interceptor Production</div>
+          <div class="stat-card__value">200–300/mo</div>
+          <div class="stat-card__detail">All types combined — cannot surge quickly</div>
+        </div>
+        <div class="stat-card stat-card--cost">
+          <div class="stat-card__label">Cost Per Iranian Drone</div>
+          <div class="stat-card__value">$20K–50K</div>
+          <div class="stat-card__detail">Shahed-136: $35K avg</div>
+        </div>
+        <div class="stat-card stat-card--cost">
+          <div class="stat-card__label">Cost Per Intercept (Avg)</div>
+          <div class="stat-card__value">$0.5M–2M</div>
+          <div class="stat-card__detail">Weighted average — 14:1 to 100:1 attacker advantage</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SECTION 2: SCENARIO SIMULATOR ============ -->
+    <section class="dash-section" aria-label="Interactive Scenario Simulator">
+      <div class="section-header">
+        <svg class="section-header__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>
+        </svg>
+        <span class="section-header__title">Interactive Scenario Simulator</span>
+        <div class="section-header__line"></div>
+      </div>
+
+      <!-- Scenario Presets -->
+      <div class="scenario-buttons" role="group" aria-label="Preset scenarios">
+        <button class="scenario-btn" data-scenario="april2024" aria-label="Load April 2024 Replay scenario">April 2024 Replay</button>
+        <button class="scenario-btn" data-scenario="october2024" aria-label="Load October 2024 Pattern scenario">Oct 2024 Pattern</button>
+        <button class="scenario-btn" data-scenario="risinglion" aria-label="Load Rising Lion Scale scenario">Rising Lion (Jun 25)</button>
+        <button class="scenario-btn" data-scenario="gulfstorm" aria-label="Load Gulf Storm scenario">Gulf Bases Storm</button>
+        <button class="scenario-btn" data-scenario="saturation" aria-label="Load Saturation Campaign scenario">Sustained Saturation</button>
+        <button class="scenario-btn" data-scenario="fullarsenal" aria-label="Load Full Arsenal scenario">Full Arsenal: 80K Drones</button>
+      </div>
+
+      <div class="simulator">
+        <!-- Controls Panel -->
+        <div class="sim-controls">
+          <!-- Attack Parameters -->
+          <div class="sim-controls__group">
+            <div class="sim-controls__group-title sim-controls__group-title--threat">Attack Parameters</div>
+
+            <div class="slider-row slider-row--threat">
+              <label>Drones per wave <span class="slider-val" id="val-drones">500</span></label>
+              <input type="range" id="sl-drones" min="0" max="20000" step="50" value="500" aria-label="Iran drones launched per wave">
+            </div>
+
+            <div class="slider-row slider-row--threat">
+              <label>Ballistic missiles per wave <span class="slider-val" id="val-missiles">100</span></label>
+              <input type="range" id="sl-missiles" min="0" max="1000" step="5" value="100" aria-label="Iran ballistic missiles per wave">
+            </div>
+
+            <div class="slider-row slider-row--threat">
+              <label>Waves over 30 days <span class="slider-val" id="val-waves">10</span></label>
+              <input type="range" id="sl-waves" min="1" max="30" step="1" value="10" aria-label="Number of attack waves over 30 days">
+            </div>
+
+            <div class="slider-row slider-row--threat">
+              <label>Drone intercept rate <span class="slider-val" id="val-droneIntercept">85%</span></label>
+              <input type="range" id="sl-droneIntercept" min="50" max="99" step="1" value="85" aria-label="Drone intercept rate percent">
+            </div>
+
+            <div class="slider-row slider-row--threat">
+              <label>Missile intercept rate <span class="slider-val" id="val-missileIntercept">80%</span></label>
+              <input type="range" id="sl-missileIntercept" min="50" max="95" step="1" value="80" aria-label="Ballistic missile intercept rate percent">
+            </div>
+
+            <div class="slider-row slider-row--threat">
+              <label>Drone replenishment/mo <span class="slider-val" id="val-droneReplenish">300</span></label>
+              <input type="range" id="sl-droneReplenish" min="0" max="5000" step="50" value="300" aria-label="Iran drone production replenishment per month">
+            </div>
+
+            <div class="slider-row slider-row--threat">
+              <label>Missile replenishment/mo <span class="slider-val" id="val-missileReplenish">100</span></label>
+              <input type="range" id="sl-missileReplenish" min="0" max="500" step="5" value="100" aria-label="Iran missile production replenishment per month">
+            </div>
+          </div>
+
+          <!-- Defense Parameters -->
+          <div class="sim-controls__group">
+            <div class="sim-controls__group-title sim-controls__group-title--defense">Defense Parameters</div>
+
+            <div class="slider-row">
+              <label>Starting interceptors <span class="slider-val" id="val-interceptors">5,000</span></label>
+              <input type="range" id="sl-interceptors" min="1000" max="15000" step="100" value="5000" aria-label="Starting interceptor inventory">
+            </div>
+
+            <div class="slider-row">
+              <label>Interceptors per drone <span class="slider-val" id="val-intPerDrone">1.2</span></label>
+              <input type="range" id="sl-intPerDrone" min="10" max="30" step="1" value="12" aria-label="Interceptors used per drone engagement">
+            </div>
+
+            <div class="slider-row">
+              <label>Interceptors per missile <span class="slider-val" id="val-intPerMissile">2.0</span></label>
+              <input type="range" id="sl-intPerMissile" min="10" max="40" step="1" value="20" aria-label="Interceptors used per ballistic missile engagement">
+            </div>
+
+            <div class="slider-row">
+              <label>Monthly int. production <span class="slider-val" id="val-intProduction">250</span></label>
+              <input type="range" id="sl-intProduction" min="100" max="1000" step="10" value="250" aria-label="Monthly interceptor production">
+            </div>
+
+            <div class="slider-row">
+              <label>Iron Beam systems active <span class="slider-val" id="val-ironBeam">2</span></label>
+              <input type="range" id="sl-ironBeam" min="0" max="20" step="1" value="2" aria-label="Number of active Iron Beam laser systems">
+            </div>
+
+            <div class="slider-row">
+              <label>Iron Beam kills/day/system <span class="slider-val" id="val-ironBeamKills">15</span></label>
+              <input type="range" id="sl-ironBeamKills" min="5" max="50" step="1" value="15" aria-label="Iron Beam kills per day per system">
+            </div>
+
+            <div class="slider-row">
+              <label>EW drones diverted <span class="slider-val" id="val-ew">10%</span></label>
+              <input type="range" id="sl-ew" min="0" max="40" step="1" value="10" aria-label="Electronic warfare effectiveness, percent drones diverted">
+            </div>
+          </div>
+        </div>
+
+        <!-- Output Panel -->
+        <div class="sim-output">
+          <div class="chart-container">
+            <div class="chart-title">30-Day Attrition Model</div>
+            <canvas id="attritionChart" aria-label="Attrition model chart showing cumulative weapons launched, interceptors remaining, weapons penetrating, and interceptor production over 30 days"></canvas>
+            <div class="magazine-warning" id="magazineWarning">
+              <span class="magazine-warning__icon">&#9888;</span>
+              <span id="magazineWarningText">MAGAZINE DEPTH CRISIS — Interceptors depleted on Day 0</span>
+            </div>
+          </div>
+
+          <div class="output-stats">
+            <div class="output-stat">
+              <div class="output-stat__label">Total Launched</div>
+              <div class="output-stat__value output-stat__value--threat" id="out-launched">0</div>
+            </div>
+            <div class="output-stat">
+              <div class="output-stat__label">Total Intercepted</div>
+              <div class="output-stat__value output-stat__value--blue" id="out-intercepted">0</div>
+            </div>
+            <div class="output-stat">
+              <div class="output-stat__label">Getting Through</div>
+              <div class="output-stat__value output-stat__value--warning" id="out-through">0</div>
+            </div>
+            <div class="output-stat">
+              <div class="output-stat__label">Penetration Rate</div>
+              <div class="output-stat__value" id="out-penetration">0%</div>
+            </div>
+            <div class="output-stat">
+              <div class="output-stat__label">Interceptor Depletion</div>
+              <div class="output-stat__value" id="out-depletion">Sufficient</div>
+            </div>
+            <div class="output-stat">
+              <div class="output-stat__label">Defense Cost</div>
+              <div class="output-stat__value output-stat__value--warning" id="out-defenseCost">$0</div>
+            </div>
+            <div class="output-stat">
+              <div class="output-stat__label">Attack Cost</div>
+              <div class="output-stat__value output-stat__value--threat" id="out-attackCost">$0</div>
+            </div>
+            <div class="output-stat">
+              <div class="output-stat__label">Cost Exchange Ratio</div>
+              <div class="output-stat__value" id="out-exchangeRatio">1:1</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SECTION 3: COST ASYMMETRY ============ -->
+    <section class="dash-section" aria-label="Cost Asymmetry Visualization">
+      <div class="section-header">
+        <svg class="section-header__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+        </svg>
+        <span class="section-header__title">Cost Per Intercept by System</span>
+        <div class="section-header__line"></div>
+      </div>
+
+      <div class="cost-chart-wrap">
+        <canvas id="costChart" aria-label="Horizontal bar chart comparing cost per intercept across defense systems, with Iranian drone cost line at $35,000"></canvas>
+      </div>
+    </section>
+
+    <!-- ============ SECTION 4: HISTORICAL COMPARISON ============ -->
+    <section class="dash-section" aria-label="Historical Comparison">
+      <div class="section-header">
+        <svg class="section-header__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+        </svg>
+        <span class="section-header__title">Historical Attack Data</span>
+        <div class="section-header__line"></div>
+      </div>
+
+      <div class="data-table-wrap">
+        <table class="data-table" aria-label="Historical attack comparison data">
+          <thead>
+            <tr>
+              <th>Event</th>
+              <th>Date</th>
+              <th>Drones</th>
+              <th>Ballistic Missiles</th>
+              <th>Cruise Missiles</th>
+              <th>Total</th>
+              <th>Intercept Rate</th>
+              <th>Impacts</th>
+              <th>Est. Defense Cost</th>
+              <th>Est. Attack Cost</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Operation True Promise I</strong></td>
+              <td>Apr 13–14, 2024</td>
+              <td class="num">170</td>
+              <td class="num">120</td>
+              <td class="num">30</td>
+              <td class="num">320</td>
+              <td class="num">99%</td>
+              <td class="num">~2–7</td>
+              <td class="num">$1.0–1.3B</td>
+              <td class="num">$80–120M</td>
+            </tr>
+            <tr>
+              <td><strong>Operation True Promise II</strong></td>
+              <td>Oct 1, 2024</td>
+              <td class="num">0</td>
+              <td class="num">~200</td>
+              <td class="num">0</td>
+              <td class="num">~200</td>
+              <td class="num">~78%</td>
+              <td class="num">~45</td>
+              <td class="num">$0.8–1.5B</td>
+              <td class="num">$35–80M</td>
+            </tr>
+            <tr>
+              <td><strong>Operation Rising Lion</strong></td>
+              <td>Jun 2025 (12 days)</td>
+              <td class="num">~12,000</td>
+              <td class="num">~6,300</td>
+              <td class="num">—</td>
+              <td class="num">~18,300</td>
+              <td class="num">~86–99%</td>
+              <td class="num">~200–900</td>
+              <td class="num">$8–20B</td>
+              <td class="num">$0.5–2B</td>
+            </tr>
+            <tr>
+              <td><strong>Houthi Campaign</strong></td>
+              <td>Nov 2023–ongoing</td>
+              <td class="num">~400+</td>
+              <td class="num">~200+</td>
+              <td class="num">~100+</td>
+              <td class="num">~700+</td>
+              <td class="num">~70–85%</td>
+              <td class="num">Multiple</td>
+              <td class="num">$2–4B+</td>
+              <td class="num">$50–150M</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============ SECTION 5: STOCKPILE TRACKER ============ -->
+    <section class="dash-section" aria-label="Interceptor Stockpile Tracker">
+      <div class="section-header">
+        <svg class="section-header__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+        </svg>
+        <span class="section-header__title">Estimated Interceptor Stockpile — Post-June 2025</span>
+        <div class="section-header__line"></div>
+      </div>
+
+      <div class="stockpile-chart-wrap">
+        <canvas id="stockpileChart" aria-label="Stacked bar chart showing estimated remaining interceptor inventory by system after June 2025 with replenishment timelines"></canvas>
+      </div>
+    </section>
+
+    <!-- ============ SECTION 6: KEY INSIGHTS ============ -->
+    <section class="dash-section" aria-label="Key Insights">
+      <div class="section-header">
+        <svg class="section-header__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
+        </svg>
+        <span class="section-header__title">Key Insights</span>
+        <div class="section-header__line"></div>
+      </div>
+
+      <ul class="insights-list" role="list">
+        <li>Iran has an estimated <span class="highlight-threat">80,000–100,000 Shaheds</span> across all variants — not the 3,000–10,000 "long-range strike" figure from conservative think tank estimates. The full fleet is the relevant number when Iran is launching at multiple theaters simultaneously.</li>
+        <li>The current conflict (Operation Epic Fury, Feb 28 2026) has Iran <span class="highlight-threat">hitting UAE, Kuwait, Bahrain, and Saudi bases</span> alongside Israel — splitting coalition defenses across 5+ theaters and diluting interceptor allocation per theater.</li>
+        <li>April 2024's <span class="highlight-defense">99% intercept rate</span> was an outlier: telegraphed attack, 9-hour drone flight time, 6-nation coalition, limited 320-weapon salvo. It set unrealistic expectations.</li>
+        <li>June 2025 consumed <span class="highlight-threat">25% of US THAAD stockpile</span> in 12 days defending Israel alone — now the same interceptors must cover 5+ Gulf theaters simultaneously. Replenishment takes <span class="highlight-cost">3–8 years</span>.</li>
+        <li>At 80,000 drones and 500/month production, Iran can sustain <span class="highlight-threat">2,500+ drones per day for a month</span> before exhausting its fleet. Coalition interceptors would be depleted in days, not weeks.</li>
+        <li><span class="highlight-defense">Iron Beam laser ($2–5/shot)</span> is the only economically sustainable solution — but only 1–2 systems are operational, all in Israel. Zero laser defense exists at Gulf bases.</li>
+        <li>The cost exchange ratio fundamentally favors the attacker: <span class="highlight-cost">$35K drone vs $500K–4M to intercept</span> (14:1 to 100:1). At full-fleet scale, Iran can impose <span class="highlight-threat">$50–200 billion</span> in interception costs on the coalition.</li>
+        <li>Multi-theater pressure is the multiplier: every Patriot battery defending Al Udeid (Qatar) is one not defending Nevatim (Israel). Iran's strategy is to <span class="highlight-threat">force defenders to spread interceptors across 5,000+ km of front</span>.</li>
+      </ul>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="dash-footer">
+      <div class="dash-footer__sources">
+        <strong>Sources:</strong> Center for Strategic &amp; International Studies (CSIS), Jewish Institute for National Security of America (JINSA), Institute for the Study of War (ISW), Arms Control Wonk, Breaking Defense, Defense One, The War Zone, IDF official releases, Congressional Research Service reports, SIPRI databases. All figures represent published estimates and may differ from classified assessments.
+      </div>
+      <div class="dash-footer__classification">
+        Open-source intelligence analysis &bull; March 2026
+      </div>
+    </footer>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
